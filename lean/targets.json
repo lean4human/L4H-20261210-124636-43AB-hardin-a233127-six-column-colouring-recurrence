@@ -24,6 +24,30 @@
           "value": "用前八项计数即可递推出从高度 9 起的各项，无须对每个新高度逐一枚举着色。"
         }
       },
+      "review": {
+        "boundary_cases": "The height-nine equality uses the first eight positive heights. Horizontal and vertical edges exist only between consecutive in-range cells, and implications permit absent colours.",
+        "correspondence": {
+          "conclusion": "For each natural parameter m the integer count at height m+9 equals the eight-term signed expression in the counts at heights m+8 through m+1.",
+          "correspondence": "Each proof obligation is anchored in the frozen English manuscript and exact Lean fragment. Both decoded translations preserve the rule domains, optional colours, coefficient signs, index shifts and arithmetic.",
+          "definitions": "Finite functions on row and column indices, the unequal and noncomplementary edge predicate, the strict row-major earlier relation, and the filtered cardinality encode the literal source definitions.",
+          "hypotheses": "The top-left entry is zero, all ordinary horizontal and vertical bonds are legal, and each occurrence of 2, 3 or 4 has a preceding 1 with a preceding 2 also required for 3.",
+          "reviewer": "site-review-qYBkfomIdW2F8iXcZcN9kbM6cw5trUKLO-iO70BFdak",
+          "scope": "The target is the empirical recurrence in A233127 at fixed width six. A233129 is the parent table and other fixed widths or general-width research questions have separate source locations.",
+          "source_statement": "OEIS A233127 NAME and FORMULA, with OFFSET 1,1, determine the normalized six-column array count and its empirical order-eight recurrence."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines all source predicates locally. The fixed TrureTuring theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 addresses the same recurrence as a separately credited proof.",
+        "domains": "Positive heights, six columns, six colour values, finite row-major order, natural cardinalities and integer-valued recurrence arithmetic preserve the source domains.",
+        "evidence": {
+          "audit_sha256": "63d17d14b93a45e7ec645d9a9347a2ff466e5305dfd5d0cb875157aa15b70121",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b25a041e3d5a1f02406cc3971c4173e917ca40ede1af357ba01b6c840e902d2a"
+        },
+        "nonvacuity": "The alternating zero-one pattern beginning with zero is legal at every positive height. Each count therefore enumerates a nonempty finite set, and every recurrence height has its predecessors defined.",
+        "preparer": "site-publication-17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
+        "reviewer": "site-review-qYBkfomIdW2F8iXcZcN9kbM6cw5trUKLO-iO70BFdak",
+        "source_sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000",
+        "target_digest": "56d465ce110122ad329a952025876d83e2e64a81de1dc50539682e9e20ce05ca"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
         "sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56d465ce110122ad329a952025876d83e2e64a81de1dc50539682e9e20ce05ca"
     }
   }
