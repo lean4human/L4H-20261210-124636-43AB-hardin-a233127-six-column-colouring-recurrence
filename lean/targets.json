@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124636-43AB-hardin-a233127-six-column-colouring-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays on $\\{0,1,2,3,4,5\\}$ satisfying the rules below. Prove that for every integer $n\\ge 9$, the following recurrence holds over the integers.\n\n$$\n\\begin{aligned}\na(n)={}&1984a(n-1)-1314816a(n-2)+411303936a(n-3)\\\\\n       &-70111985664a(n-4)+6893422510080a(n-5)-389708152569856a(n-6)\\\\\n       &+11733988091625472a(n-7)-145241087982698496a(n-8).\n\\end{aligned}\n$$",
+          "title": "Hardin’s OEIS A233127 recurrence conjecture for six-column colourings with complementary-pair exclusion",
+          "value": "The recurrence determines every count from height nine onward from the first eight counts and avoids enumerating the colourings at each new height."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，令 $a(n)$ 为取值于 $\\{0,1,2,3,4,5\\}$ 且满足下列规则的 $n\\times 6$ 数组个数。证明对每个整数 $n\\ge 9$，下列递推式在整数中成立。\n\n$$\n\\begin{aligned}\na(n)={}&1984a(n-1)-1314816a(n-2)+411303936a(n-3)\\\\\n       &-70111985664a(n-4)+6893422510080a(n-5)-389708152569856a(n-6)\\\\\n       &+11733988091625472a(n-7)-145241087982698496a(n-8).\n\\end{aligned}\n$$",
+          "title": "Hardin 的 OEIS A233127 六列互补色排斥着色递推猜想",
+          "value": "用前八项计数即可递推出从高度 9 起的各项，无须对每个新高度逐一枚举着色。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A233127, rev. #6 (2 June 2025), FORMULA (%F), the line beginning “Empirical: a(n) = 1984*a(n-1)”. NAME (%N) defines the arrays and OFFSET (%O) gives 1,1.",
+        "path": "README.md",
+        "prior_credit": "OEIS credits the entry to R. H. Hardin and labels the recurrence empirical. The fixed TrureTuring declaration proves it for every height at least nine.",
+        "revision": "17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
+        "sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000"
+      },
+      "state": "preparing",
+      "target_digest": "56d465ce110122ad329a952025876d83e2e64a81de1dc50539682e9e20ce05ca"
+    }
+  }
 }
