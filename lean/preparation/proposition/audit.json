@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The OEIS offset begins at one. Every height in the recurrence lies between the variable height and its eighth predecessor, hence is positive.",
+      "clause": "array-domain",
+      "conclusion": "Every array of the specified dimensions and values is represented by exactly one function on Fin n × Fin 6.",
+      "definitions": "Fin n specifies exactly n rows, and each Fin 6 in the column and value positions specifies six columns and the six labels 0 through 5.",
+      "dependencies": "The domain uses Mathlib finite ordinal and function types, with no additional source-specific structure or quotient on colour labels.",
+      "hypotheses": "The definition uses a fixed six-column shape and the indicated six allowed values. Legality is imposed by the separate filtered predicate.",
+      "nonvacuity": "For every positive height the array type contains functions, including the alternating zero-one pattern satisfying the array constraints.",
+      "quantifiers": "The row count is universally quantified over relevant positive heights, and each array is a total function on the finite Cartesian product.",
+      "scope_and_credit": "This clause transcribes Hardin’s A233127 NAME, which specifies six columns, six labels, and literal normalized arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty-height definition is harmless because the source recurrence uses only heights one or greater, beginning at height nine.",
+      "clause": "literal-count",
+      "conclusion": "The result is the natural-number cardinality of the specified legal arrays, agreeing with the counting function a(n).",
+      "definitions": "Finset.univ enumerates all arrays exactly once and filter retains precisely the arrays satisfying legal before card counts them.",
+      "dependencies": "The count depends on the finite array type, Mathlib Finset cardinality and the local legal predicate with classical decidability.",
+      "hypotheses": "The filter imposes the top-left, edge and precedence rules together. Classical decidability merely permits the finite filter.",
+      "nonvacuity": "The alternating zero-one array has top-left zero and satisfies every bond and precedence restriction at all positive heights.",
+      "quantifiers": "For each natural height the count ranges over the entire finite function type, with the relevant positive heights used in the recurrence.",
+      "scope_and_credit": "The OEIS entry calls the arrays unlabelled colourings and supplies the explicit normalization. The source count is of those literal normalized functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the unique row is still row zero. For n = 0 the existential fails, and no zero height enters the recurrence.",
+      "clause": "top-left",
+      "conclusion": "This forces the top-left entry to be zero and leaves all other coordinates to the remaining legality conditions.",
+      "definitions": "The row and column indices are zero-based finite ordinals. The coordinate (i, 0) with i.val = 0 is the upper-left cell.",
+      "dependencies": "The clause uses the local array definition and equality of Fin values, without requiring an additional normalization theorem.",
+      "hypotheses": "The row index exists at every positive height considered by the source. The conjunct constrains its first column.",
+      "nonvacuity": "At each positive height the alternating zero-one pattern starts with zero, so this conjunct is compatible with all others.",
+      "quantifiers": "There exists the unique row index of value zero, and column zero in that row has prescribed colour zero.",
+      "scope_and_credit": "Hardin’s NAME explicitly says top left element zero, and the frozen English and Chinese assumptions both preserve it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exclusion is symmetric in the endpoints and applies only to bonds enumerated in legal. A diagonally touching pair has no such edge constraint.",
+      "clause": "pair-exclusion",
+      "conclusion": "The two distinct exclusions in the OEIS NAME both hold on every ordinary edge, with no modular reduction of the sum.",
+      "definitions": "allowedPair is the conjunction of unequal colours and a sum of underlying natural values unequal to five.",
+      "dependencies": "The predicate uses natural arithmetic on Fin.val and ordinary equality on Fin 6, keeping the colour values within the source alphabet.",
+      "hypotheses": "The two endpoints are in Fin 6, so excluding the complement 5 minus x is exactly excluding a sum of five.",
+      "nonvacuity": "The pair zero and one is distinct and sums to one, yielding an allowed bond in a legal chessboard pattern.",
+      "quantifiers": "Each horizontal and vertical bond is subject to the same two restrictions on its actual endpoint colour values.",
+      "scope_and_credit": "Both exclusions are in A233127 NAME, which refers to horizontally or vertically adjacent values and their complements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one there are five horizontal bonds and no vertical bonds. Neither the last column nor the last row wraps around.",
+      "clause": "ordinary-bonds",
+      "conclusion": "Exactly the ordinary grid edges obey allowedPair, including every edge at the outside rows and columns with an existing neighbour.",
+      "definitions": "j.castSucc and j.succ select the adjacent column indices j and j+1. The vertical index is formed using i.val+1<n.",
+      "dependencies": "The clause depends on the array index types and allowedPair, using finite successor and the explicit next-row inequality.",
+      "hypotheses": "The edge domain is ordinary horizontal or vertical adjacency, with finite rows and columns and no cyclic identification.",
+      "nonvacuity": "An alternating zero-one pattern satisfies each indexed edge simultaneously, so the edge requirements allow arrays at every positive height.",
+      "quantifiers": "For every row the five consecutive column bonds are checked, and for each row with a next row all six vertical bonds are checked.",
+      "scope_and_credit": "The open square-strip geometry is the ordinary adjacency interpretation in Hardin’s NAME and is stated explicitly in both translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first cell no earlier witness exists. The first cell of a later row may use a witness anywhere in an earlier row.",
+      "clause": "row-major-order",
+      "conclusion": "The predicate captures precisely earlier rows or earlier columns of the current row, excluding the current cell itself.",
+      "definitions": "The witness row r precedes i, or r equals i and its column c is less than j. The witness has the required colour d.",
+      "dependencies": "The definition uses the lexicographic combination of strict finite ordinal orders and colour equality on the same array.",
+      "hypotheses": "Rows and columns are indexed by their finite ordinal order, and the existential witness is constrained to the same array.",
+      "nonvacuity": "Earlier cells are available wherever the precedence requirements are triggered by a legal occurrence, and no witness is needed for absent constrained colours.",
+      "quantifiers": "For any cell and any colour the predicate asks for an existing cell strictly preceding it in the entire row-major traversal.",
+      "scope_and_credit": "The NAME explicitly specifies row major order. The Chinese reading equivalently spells out top-to-bottom rows and left-to-right cells.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a constrained colour never occurs its implication is vacuously satisfied. A constrained colour cannot be placed before its prerequisite.",
+      "clause": "precedence-and-optional-colours",
+      "conclusion": "A three must have both prerequisites strictly earlier, while a two or four requires an earlier one. The implications express the literal normalization.",
+      "definitions": "The first implication checks occurrences of 2, 3 or 4 and uses earlier with colour 1. The second checks 3 and uses earlier with colour 2.",
+      "dependencies": "The local earlier predicate supplies strict row-major witnesses. The implication logic leaves unused colours unconstrained by existence.",
+      "hypotheses": "Only occurrences of the listed colours trigger these implications. The source examples confirm that some labels may be absent.",
+      "nonvacuity": "The source examples omit colour three in several legal arrays, and using just colours zero and one also meets these implications.",
+      "quantifiers": "Every cell is quantified, and the two implications constrain each occurrence of the listed colours whenever it appears.",
+      "scope_and_credit": "This is the source NAME requirement and the optional-colour reading supported by EXAMPLE. Neither translation adds surjectivity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the equality starts at height nine and uses heights eight down to one. Every later height is covered without an upper bound.",
+      "clause": "integer-recurrence",
+      "conclusion": "The stated equality is over integers: the left count is cast to ℤ and all eight signed coefficients and corresponding lags agree with OEIS FORMULA.",
+      "definitions": "The local count is used at height m+9 and at heights m+8 through m+1 for lags one through eight, respectively.",
+      "dependencies": "The target depends only on the literal count and Mathlib integer arithmetic. The separate fixed TrureTuring result supplies the known positive proof.",
+      "hypotheses": "The source OFFSET is 1,1 and all eight predecessor counts must be defined at positive heights. There are no extra assumptions on m.",
+      "nonvacuity": "The domain contains every natural parameter, and the counts are finite by construction with positive heights admitting zero-one patterns.",
+      "quantifiers": "The universal natural parameter m represents actual height m+9 and covers each source integer n≥9 exactly once.",
+      "scope_and_credit": "Hardin’s empirical recurrence is the claim in the original entry. The upstream result is separately credited to TrureTuring and has the same positive direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b25a041e3d5a1f02406cc3971c4173e917ca40ede1af357ba01b6c840e902d2a",
+  "repository": "lean4human/L4H-20261210-124636-43AB-hardin-a233127-six-column-colouring-recurrence",
+  "reviewer_operation": "site-review-qYBkfomIdW2F8iXcZcN9kbM6cw5trUKLO-iO70BFdak",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry has one empirical recurrence, the NAME supplies all array restrictions, OFFSET 1,1 fixes the starting height, and EXAMPLE confirms that unused colours are permitted. The frozen manuscript and Lean clauses account for the complete width-six claim including all eight signed coefficients, all positive predecessor indices and the integer equality. The parent-table comment and links to other widths identify separate problems rather than further obligations in A233127. The decoded English and Chinese fields agree with these clauses and with the supplied KaTeX records.",
+  "source_digest": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000",
+  "target_id": "proposition"
+}

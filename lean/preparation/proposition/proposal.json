@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays on $\\{0,1,2,3,4,5\\}$ satisfying the rules below.",
+      "id": "array-domain",
+      "lean_fragment": "abbrev HardinA233127.Array (n : ℕ) := Fin n × Fin 6 → Fin 6",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays on $\\{0,1,2,3,4,5\\}$ satisfying the rules below.",
+      "id": "literal-count",
+      "lean_fragment": "noncomputable def HardinA233127.count (n : ℕ) : ℕ :=\n  open Classical in\n  (Finset.univ.filter (fun A : HardinA233127.Array n => HardinA233127.legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The top-left entry is $0$.",
+      "id": "top-left",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Any two cells sharing a horizontal or vertical edge have distinct values whose sum is different from $5$.",
+      "id": "pair-exclusion",
+      "lean_fragment": "def HardinA233127.allowedPair (x y : Fin 6) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Rows and columns have open boundaries.",
+      "id": "ordinary-bonds",
+      "lean_fragment": "(∀ (i : Fin n) (j : Fin 5), HardinA233127.allowedPair\n      (A (i, j.castSucc)) (A (i, j.succ))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 6), HardinA233127.allowedPair\n      (A (i, j)) (A (⟨i.val + 1, h⟩, j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read each row from left to right, starting with the top row.",
+      "id": "row-major-order",
+      "lean_fragment": "def HardinA233127.earlier {n : ℕ} (A : HardinA233127.Array n) (i : Fin n)\n    (j d : Fin 6) : Prop :=\n  ∃ (r : Fin n) (c : Fin 6), (r < i ∨ r = i ∧ c < j) ∧ A (r, c) = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $2$, $3$, and $4$ must have an earlier $1$, and every $3$ must also have an earlier $2$. Colours may be absent.",
+      "id": "precedence-and-optional-colours",
+      "lean_fragment": "(∀ (i : Fin n) (j : Fin 6),\n      ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n        HardinA233127.earlier A i j 1) ∧\n      (A (i, j) = 3 → HardinA233127.earlier A i j 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 9$, the following recurrence holds over the integers.\n\n$$\n\\begin{aligned}\na(n)={}&1984a(n-1)-1314816a(n-2)+411303936a(n-3)\\\\\n       &-70111985664a(n-4)+6893422510080a(n-5)-389708152569856a(n-6)\\\\\n       &+11733988091625472a(n-7)-145241087982698496a(n-8).\n\\end{aligned}\n$$",
+      "id": "integer-recurrence",
+      "lean_fragment": "∀ n : ℕ,\n    (HardinA233127.count (n + 9) : ℤ) =\n      1984 * HardinA233127.count (n + 8) - 1314816 * HardinA233127.count (n + 7) +\n      411303936 * HardinA233127.count (n + 6) - 70111985664 * HardinA233127.count (n + 5) +\n      6893422510080 * HardinA233127.count (n + 4) -\n      389708152569856 * HardinA233127.count (n + 3) +\n      11733988091625472 * HardinA233127.count (n + 2) -\n      145241087982698496 * HardinA233127.count (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean statement expresses the literal array count and the empirical recurrence at every height at least nine. The fixed TrureTuring result provides the independently credited formal solution.",
+      "credit": "The OEIS entry and empirical recurrence are credited to R. H. Hardin, with entry date 4 December 2013. The later Lean proof is credited to TrureTuring at the pinned revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "A233127 counts normalized six-column colourings of open rectangular strips with complementary-pair exclusion. An exact recurrence replaces repeated large enumeration by a fixed eight-term relation.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 6$ arrays on $\\{0,1,2,3,4,5\\}$ satisfying the rules below. Prove that for every integer $n\\ge 9$, the following recurrence holds over the integers.\n\n$$\n\\begin{aligned}\na(n)={}&1984a(n-1)-1314816a(n-2)+411303936a(n-3)\\\\\n       &-70111985664a(n-4)+6893422510080a(n-5)-389708152569856a(n-6)\\\\\n       &+11733988091625472a(n-7)-145241087982698496a(n-8).\n\\end{aligned}\n$$",
+      "title": "Hardin’s OEIS A233127 recurrence conjecture for six-column colourings with complementary-pair exclusion"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标直接定义符合规则的数组计数，并断言高度至少为九时经验递推恒成立。固定版本的 TrureTuring 定理提供相应形式化解答。",
+      "credit": "OEIS 条目及经验递推归于 R. H. Hardin，条目署期为 2013 年 12 月 4 日。后续 Lean 证明归于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring。",
+      "motivation": "A233127 计数开边界六列矩形条带中满足互补色排斥与指定规范化规则的着色。八阶递推可以利用前八项确定后续计数。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为取值于 $\\{0,1,2,3,4,5\\}$ 且满足下列规则的 $n\\times 6$ 数组个数。证明对每个整数 $n\\ge 9$，下列递推式在整数中成立。\n\n$$\n\\begin{aligned}\na(n)={}&1984a(n-1)-1314816a(n-2)+411303936a(n-3)\\\\\n       &-70111985664a(n-4)+6893422510080a(n-5)-389708152569856a(n-6)\\\\\n       &+11733988091625472a(n-7)-145241087982698496a(n-8).\n\\end{aligned}\n$$",
+      "title": "Hardin 的 OEIS A233127 六列互补色排斥着色递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124636-43AB-hardin-a233127-six-column-colouring-recurrence",
+  "review_scope": {
+    "boundary_cases": "The height-nine equality uses the first eight positive heights. Horizontal and vertical edges exist only between consecutive in-range cells, and implications permit absent colours.",
+    "correspondence": {
+      "conclusion": "For each natural parameter m the integer count at height m+9 equals the eight-term signed expression in the counts at heights m+8 through m+1.",
+      "correspondence": "Each proof obligation is anchored in the frozen English manuscript and exact Lean fragment. Both decoded translations preserve the rule domains, optional colours, coefficient signs, index shifts and arithmetic.",
+      "definitions": "Finite functions on row and column indices, the unequal and noncomplementary edge predicate, the strict row-major earlier relation, and the filtered cardinality encode the literal source definitions.",
+      "hypotheses": "The top-left entry is zero, all ordinary horizontal and vertical bonds are legal, and each occurrence of 2, 3 or 4 has a preceding 1 with a preceding 2 also required for 3.",
+      "reviewer": "site-review-qYBkfomIdW2F8iXcZcN9kbM6cw5trUKLO-iO70BFdak",
+      "scope": "The target is the empirical recurrence in A233127 at fixed width six. A233129 is the parent table and other fixed widths or general-width research questions have separate source locations.",
+      "source_statement": "OEIS A233127 NAME and FORMULA, with OFFSET 1,1, determine the normalized six-column array count and its empirical order-eight recurrence."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines all source predicates locally. The fixed TrureTuring theorem at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 addresses the same recurrence as a separately credited proof.",
+    "domains": "Positive heights, six columns, six colour values, finite row-major order, natural cardinalities and integer-valued recurrence arithmetic preserve the source domains.",
+    "nonvacuity": "The alternating zero-one pattern beginning with zero is legal at every positive height. Each count therefore enumerates a nonempty finite set, and every recurrence height has its predecessors defined.",
+    "preparer": "site-publication-17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
+    "reviewer": "site-review-qYBkfomIdW2F8iXcZcN9kbM6cw5trUKLO-iO70BFdak",
+    "source_sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000",
+    "target_digest": "56d465ce110122ad329a952025876d83e2e64a81de1dc50539682e9e20ce05ca"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A233127, rev. #6 (2 June 2025), FORMULA (%F), the line beginning “Empirical: a(n) = 1984*a(n-1)”. NAME (%N) defines the arrays and OFFSET (%O) gives 1,1.",
+    "path": "README.md",
+    "prior_credit": "OEIS credits the entry to R. H. Hardin and labels the recurrence empirical. The fixed TrureTuring declaration proves it for every height at least nine.",
+    "revision": "17b5b673a6d2ddc9268d78e5d2c76ce3cfaabc61",
+    "sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000"
+  },
+  "source_digest": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000",
+  "sources": {
+    "README.md": {
+      "sha256": "ab55d944b26d279f32671bfe843fcfe00656e0ac15f16128e5221180f80a3000"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA233127.Array (n : ℕ) := Fin n × Fin 6 → Fin 6\n\n/-- A cell of colour d strictly earlier than (i, j) in row-major order. -/\ndef HardinA233127.earlier {n : ℕ} (A : HardinA233127.Array n) (i : Fin n)\n    (j d : Fin 6) : Prop :=\n  ∃ (r : Fin n) (c : Fin 6), (r < i ∨ r = i ∧ c < j) ∧ A (r, c) = d\n\ndef HardinA233127.allowedPair (x y : Fin 6) : Prop :=\n  x ≠ y ∧ x.val + y.val ≠ 5\n\n/-- The literal array rules in the OEIS A233127 entry. -/\ndef HardinA233127.legal {n : ℕ} (A : HardinA233127.Array n) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ (i : Fin n) (j : Fin 5), HardinA233127.allowedPair\n      (A (i, j.castSucc)) (A (i, j.succ))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n) (j : Fin 6), HardinA233127.allowedPair\n      (A (i, j)) (A (⟨i.val + 1, h⟩, j))) ∧\n    (∀ (i : Fin n) (j : Fin 6),\n      ((A (i, j) = 2 ∨ A (i, j) = 3 ∨ A (i, j) = 4) →\n        HardinA233127.earlier A i j 1) ∧\n      (A (i, j) = 3 → HardinA233127.earlier A i j 2))\n\nnoncomputable def HardinA233127.count (n : ℕ) : ℕ :=\n  open Classical in\n  (Finset.univ.filter (fun A : HardinA233127.Array n => HardinA233127.legal A)).card\n\n/-- The OEIS recurrence, with positive heights written as n + 9 through n + 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233127.count (n + 9) : ℤ) =\n      1984 * HardinA233127.count (n + 8) - 1314816 * HardinA233127.count (n + 7) +\n      411303936 * HardinA233127.count (n + 6) - 70111985664 * HardinA233127.count (n + 5) +\n      6893422510080 * HardinA233127.count (n + 4) -\n      389708152569856 * HardinA233127.count (n + 3) +\n      11733988091625472 * HardinA233127.count (n + 2) -\n      145241087982698496 * HardinA233127.count (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "56d465ce110122ad329a952025876d83e2e64a81de1dc50539682e9e20ce05ca"
+  },
+  "target_id": "proposition"
+}
